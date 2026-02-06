@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Rose Day ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff4e78, #ff9a9e);
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    header {
+      padding: 40px 20px;
+      animation: fadeIn 2s ease;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.5rem;
+      margin-bottom: 10px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px;
+      max-width: 420px;
+      margin: 20px auto;
+      animation: slideUp 1.5s ease;
+    }
+
+    input, button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      margin-top: 10px;
+      font-size: 1rem;
+    }
+
+    input { outline: none; }
+
+    button {
+      background: #ff2f68;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      background: #ff1654;
+    }
+
+    .hidden { display: none; }
+
+    .rose {
+      position: fixed;
+      top: -50px;
+      font-size: 24px;
+      animation: fall linear infinite;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 15px;
+      margin-top: 15px;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Happy Rose Day 🌹</h1>
+  <p>A little surprise made with love</p>
+</header>
+
+<audio id="bgMusic" loop>
+  <!-- Replace song.mp3 with your own romantic song -->
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+<button style="position:fixed;top:15px;right:15px;z-index:999" onclick="toggleMusic()">🎵 Music</button>
+
+<div class="card" id="nameCard">
+  <h2>Enter Your Girlfriend's Name 💖</h2>
+  <input type="text" id="gfName" placeholder="Her Beautiful Name" />
+  <button onclick="showWish()">Continue</button>
+</div>
+
+<div class="card hidden" id="wishCard">
+  <h2 id="wishText"></h2>
+  <p>You are the most beautiful rose in my life 🌹</p>
+  <button onclick="showQuiz()">Take a Love Quiz 💘</button>
+</div>
+
+<div class="card hidden" id="quizCard">
+  <h2>Love Quiz 💕</h2>
+  <p>How much do you love me? 😘</p>
+  <button onclick="quizAnswer()">More than anything ❤️</button>
+  <button onclick="quizAnswer()">Infinity ♾️</button>
+</div>
+
+<div class="card hidden" id="photoCard">
+  <h2>I Love You Forever ❤️</h2>
+  <button onclick="showLove()">I Love You 💖</button>
+  <div id="loveBox" class="hidden">
+    <p style="font-size:1.3rem;margin-top:15px">You are my everything 💑🌹</p>
+    <button onclick="shareWhatsApp()">Share on WhatsApp 💬</button>
+  </div>
+  <hr style="margin:20px 0;opacity:0.3" />
+  <h3>Upload Our Photo 📸</h3>
+  <h2>Upload Our Photo 📸</h2>
+  <input type="file" accept="image/*" onchange="loadPhoto(event)" />
+  <img id="photoPreview" />
+  <p style="margin-top:10px">Forever Us 💑</p>
+</div>
+
+<script>
+  function showWish() {
+    const name = document.getElementById('gfName').value.trim();
+    if (!name) return alert('Please enter a name ❤️');
+
+    window.girlName = name;
+
+    document.getElementById('nameCard').classList.add('hidden');
+    document.getElementById('wishText').innerText = `Happy Rose Day, ${name}! 🌹`;
+    document.getElementById('wishCard').classList.remove('hidden');
+
+    // Auto play music
+    const music = document.getElementById('bgMusic');
+    music.play().catch(()=>{});
+  }! 🌹`;
+    document.getElementById('wishCard').classList.remove('hidden');
+  }
+
+  function showQuiz() {
+    document.getElementById('wishCard').classList.add('hidden');
+    document.getElementById('quizCard').classList.remove('hidden');
+  }
+
+  function quizAnswer() {
+    document.getElementById('quizCard').classList.add('hidden');
+    document.getElementById('photoCard').classList.remove('hidden');
+  }
+
+  function showLove(){
+    document.getElementById('loveBox').classList.remove('hidden');
+    heartBlast();
+  }
+
+  function heartBlast(){
+    for(let i=0;i<30;i++){
+      const heart=document.createElement('div');
+      heart.innerText='❤️';
+      heart.style.position='fixed';
+      heart.style.left=Math.random()*100+'vw';
+      heart.style.top='100vh';
+      heart.style.fontSize='20px';
+      heart.style.animation='heartUp 3s ease forwards';
+      document.body.appendChild(heart);
+      setTimeout(()=>heart.remove(),3000);
+    }
+  }{
+    document.getElementById('loveBox').classList.remove('hidden');
+  }
+
+  function toggleMusic(){
+    const music = document.getElementById('bgMusic');
+    if(music.paused){ music.play(); } else { music.pause(); }
+  }
+
+  function shareWhatsApp(){
+    const text = encodeURIComponent(`Happy Rose Day ❤️ ${window.girlName}, you are my everything 🌹💑`);
+    window.open('https://wa.me/?text=' + text, '_blank');
+  }{
+    const text = encodeURIComponent('Happy Rose Day ❤️ You are my everything 🌹');
+    window.open('https://wa.me/?text=' + text, '_blank');
+  }
+
+  function loadPhoto(event) {
+    const img = document.getElementById('photoPreview');
+    img.src = URL.createObjectURL(event.target.files[0]);
+  }
+
+  // Falling roses animation
+  setInterval(() => {
+    const rose = document.createElement('div');
+    rose.className = 'rose';
+    rose.innerText = '🌹';
+    rose.style.left = Math.random() * 100 + 'vw';
+    rose.style.animationDuration = 3 + Math.random() * 5 + 's';
+    document.body.appendChild(rose);
+    setTimeout(() => rose.remove(), 8000);
+  }, 300);
+</script>
+
+</body>
+</html>
